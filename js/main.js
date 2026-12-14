@@ -155,7 +155,7 @@
     }
     lastY = y;
     let cur = null;
-    sections.forEach((s, i) => { if (s.getBoundingClientRect().top < H * .4) cur = i; });
+    sections.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top < H * .4 && r.bottom > H * .4) cur = i; });
     links.forEach((a, i) => a.classList.toggle('active', i === cur));
 
     // section rail

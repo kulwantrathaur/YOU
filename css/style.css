@@ -143,6 +143,7 @@ main,.footer{position:relative;z-index:2}
 .section-head{margin-bottom:clamp(3rem,7vw,6rem)}
 .section-head.center{text-align:center}
 .section-head.center .kicker{justify-content:center}
+.section-head.center .lead{margin-inline:auto}
 section{position:relative;padding:clamp(6rem,13vw,11rem) 0}
 
 /* ---------- Glass ---------- */
@@ -344,7 +345,7 @@ section{position:relative;padding:clamp(6rem,13vw,11rem) 0}
   background:radial-gradient(circle at 35% 30%,#fff,var(--blush) 20%,var(--deep) 60%,var(--magenta));box-shadow:0 0 30px rgba(251,95,154,.6)}
 .path-orb::after{content:"";position:absolute;inset:-12px -22px;border-radius:50%;border:1px solid rgba(251,180,204,.35);transform:rotate(-20deg)}
 .path-featured{background:linear-gradient(160deg,rgba(232,19,122,.22),rgba(36,16,41,.35));border-color:rgba(251,180,204,.3)}
-.link-arrow{display:inline-flex;gap:.6rem;align-items:center;font-weight:600;color:var(--blush)}
+.link-arrow{display:inline-flex;gap:.6rem;align-items:center;min-height:44px;font-weight:600;color:var(--blush)}
 .link-arrow i{font-style:normal;transition:transform .4s var(--ease)}
 .link-arrow:hover i{transform:translateX(6px)}
 
@@ -377,7 +378,7 @@ section{position:relative;padding:clamp(6rem,13vw,11rem) 0}
 .contact .display{font-size:clamp(2.2rem,6.6vw,6rem)}
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:5rem;text-align:left;border-top:1px solid var(--line);padding-top:2.4rem}
 .contact-grid small{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:.8rem}
-.contact-grid a{display:block;font-size:1.05rem;line-height:1.5;margin-bottom:.4rem;transition:color .3s}
+.contact-grid a{display:block;font-size:1.05rem;line-height:1.5;padding:.55rem 0;transition:color .3s}
 .contact-grid a:hover{color:var(--blush)}
 .map{position:relative;margin-top:3rem;height:clamp(320px,42vw,480px);border-radius:28px;overflow:hidden;border:1px solid rgba(251,180,204,.18);
   box-shadow:0 40px 100px -40px rgba(232,19,122,.45),inset 0 1px 0 rgba(255,255,255,.08);background:var(--void-2)}
@@ -388,7 +389,8 @@ section{position:relative;padding:clamp(6rem,13vw,11rem) 0}
 .map-card b{display:block;font:500 .95rem var(--f-display)}
 .map-card span{font-size:.82rem;color:var(--muted)}
 .map-card .btn{padding:.8em 1.2em;font-size:.82rem;white-space:nowrap}
-@media (max-width:560px){.map-card{left:.7rem;right:.7rem;bottom:.7rem;flex-direction:column;align-items:flex-start}}
+@media (max-width:560px){.map{height:auto}.map iframe{height:300px}.map::after{bottom:auto;height:300px}
+  .map-card{position:static;border-radius:0;border:0;border-top:1px solid rgba(251,180,204,.14);justify-content:space-between;padding:1rem 1.1rem}}
 .footer{border-top:1px solid var(--line);padding:0 0 2rem;background:rgba(12,6,16,.6);overflow:hidden}
 .footer-mark{text-align:center;line-height:1;margin:0 0 1.8rem;padding:3.2rem 3vw 0}
 .footer-mark span{display:inline-block;font:300 7.6vw/.9 var(--f-display);letter-spacing:-.065em;white-space:nowrap;
@@ -424,7 +426,7 @@ section{position:relative;padding:clamp(6rem,13vw,11rem) 0}
   .orbit-steps{grid-template-columns:1fr 1fr;row-gap:3rem}
   .orbit-steps::before,.orbit-steps::after{display:none}
   .layer{grid-template-columns:1fr;top:calc(90px + var(--i) * 10px);min-height:auto}
-  .layer-img{min-height:220px;height:240px;order:-1}
+  .layer-art{min-height:240px;height:260px}
   .bento{grid-template-columns:1fr 1fr}
   .stat-xl{grid-row:auto}
   /* Journey becomes a vertical stack on small screens */
@@ -442,8 +444,12 @@ section{position:relative;padding:clamp(6rem,13vw,11rem) 0}
   .brand-text small{display:none}
   .nav-cta{display:none}
   .menu-btn{margin-left:auto}
-  .orbit-steps,.bento,.values-grid,.vform,.reg-grid{grid-template-columns:1fr}
-  .stat-xl,.stat-wide{grid-column:auto}
+  .orbit-steps,.values-grid,.vform,.reg-grid{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr 1fr;gap:.8rem;grid-auto-rows:auto}
+  .stat-xl{grid-column:1/-1;min-height:230px}
+  .stat:not(.stat-xl){padding:1.2rem}
+  .stat:not(.stat-xl) b{font-size:2.6rem}
+  .stat:not(.stat-xl) p{font-size:.84rem;margin-top:.6rem}
   .value:nth-child(n){border-right:0;padding-inline:0}
   .hero-top{flex-direction:column;align-items:flex-start}
   .hero-top .eyebrow{display:none}
